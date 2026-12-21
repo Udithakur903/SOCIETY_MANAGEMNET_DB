@@ -1,0 +1,20 @@
+SET SERVEROUTPUT ON;
+SET DEFINE OFF;
+
+WHENEVER OSERROR EXIT FAILURE;
+WHENEVER SQLERROR EXIT SQL.SQLCODE;
+
+PROMPT =================================
+PROMPT STARTING ORACLE DEPLOYMENT
+PROMPT =================================
+
+PROMPT Creating Employee Table
+
+@SOCIETY_MANAGEMNET_DB/TABLES/SOCIETY_TABLE.sql
+
+
+PROMPT =================================
+PROMPT DEPLOYMENT COMPLETED
+PROMPT =================================
+
+EXIT SUCCESS;
