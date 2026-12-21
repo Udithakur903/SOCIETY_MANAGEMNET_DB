@@ -1,1 +1,44 @@
 
+name: Oracle Database CI-CD
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'database/**'
+      - 'deployment/**'
+      - '.github/workflows/**'
+
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy to Local Oracle
+    runs-on: [self-hosted, windows, x64]
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check SQLcl
+        shell: powershell
+        run: |
+          sql -version
+
+      - name: Deploy Oracle Changes
+        shell: powershell
+        env:
+          ORACLE_USER: ${{ secrets.ORACLE_USER }}
+          ORACLE_PASSWORD: ${{ secrets.ORACLE_PASSWORD }}
+          ORACLE_CONNECT: ${{ secrets.ORACLE_CONNECT }}
+        run: |
+          & sql -S "$env:ORACLE_USER/$env:ORACLE_PASSWORD@$env:ORACLE_CONNECT" "@deployment/deploy.sql"
+
+          if ($LASTEXITCODE -ne 0) {
+            Write-Error "Oracle deployment failed"
+            exit $LASTEXITCODE
+          }
+
+      - name: Deployment Successful
+        run: echo "Oracle deployment completed"
