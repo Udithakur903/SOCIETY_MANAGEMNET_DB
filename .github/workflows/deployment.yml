@@ -15,7 +15,7 @@ on:
 jobs:
   deploy:
     name: Deploy to Local Oracle
-    runs-on: [self-hosted, windows, x64]
+    runs-on: [self-hosted]
 
     steps:
       - name: Checkout Repository
